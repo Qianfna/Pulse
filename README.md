@@ -20,11 +20,12 @@ Windows 硬件实时监测工具。查看 CPU、GPU、内存、存储与网络�
 
 ### WinUI v0.7.17
 
+- [中文安装包](https://github.com/Qianfna/Pulse/releases/download/v0.7.17/Pulse-v0.7.17-Setup-x64.exe)
 - [免安装 ZIP](https://github.com/Qianfna/Pulse/releases/download/v0.7.17/Pulse-v0.7.17-Windows-x64.zip)
 - [SHA-256 校验文件](https://github.com/Qianfna/Pulse/releases/download/v0.7.17/SHA256SUMS.txt)
 - [版本说明](https://github.com/Qianfna/Pulse/releases/tag/v0.7.17)
 
-先按 [Microsoft 官方下载说明](https://learn.microsoft.com/windows/apps/windows-app-sdk/downloads)安装 **Windows App Runtime 1.8 x64**，已有该运行时可跳过。ZIP 不包含也不会自动安装此运行时。完整解压后运行 `Pulse.exe`，保留同目录依赖和 `sensors` 文件夹。本版提供免安装包。
+先按 [Microsoft 官方下载说明](https://learn.microsoft.com/windows/apps/windows-app-sdk/downloads-archive)安装 **Windows App Runtime 1.8 x64**，已有该运行时可跳过。ZIP 不包含也不会自动安装此运行时。完整解压后运行 `Pulse.exe`，保留同目录依赖和 `sensors` 文件夹。本版同时提供中文安装包与免安装 ZIP；安装包同样需要预先安装该运行时。
 
 ### 经典版 v0.6.9
 
