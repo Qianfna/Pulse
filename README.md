@@ -1,45 +1,26 @@
 # Pulse
 
-Windows 硬件实时监测工具。查看 CPU、GPU、内存、存储与网络状态，使用实时曲线、自定义卡片、硬件详情、任务栏读数与内存清理。
+Windows 性能监测工具，支持实时趋势、自定义卡片、任务栏监测和内存清理。经典与 WinUI 两种界面共用一套设置与传感器。
 
-## v0.8.9：一个包，两种界面
+## 下载
 
-经典与 WinUI 现已合并到同一个安装包和 ZIP，在“偏好设置 → 外观与显示 → 界面”中选择后切换，共享设置、卡片布局与传感器。
+- [v0.8.13 预发布候选版](https://github.com/Qianfna/Pulse/releases/tag/v0.8.13)：包含中文安装包、免安装 ZIP 和 SHA-256 校验文件。
+- [v0.8.9 正式版](https://github.com/Qianfna/Pulse/releases/tag/v0.8.9)：继续保留。
+- [官网](https://pulsemon.pages.dev/)：界面实拍、更新日志与使用说明。
 
-| 界面 | 外观 | 运行时 |
-| --- | --- | --- |
-| 经典 | Win32 / Direct2D / DirectWrite，统一纯黑；较低界面资源开销 | 无需 Windows App Runtime |
-| WinUI | WinUI 3 系统控件，材质按系统能力回退 | Windows App Runtime 1.8 x64 |
+0.8.13 调整核心与界面进程边界、设置即时应用和低占用模式；修复分组拖动排序、横条 DPI 几何、瞬时重连期间曲线清空等问题。自定义简称支持中英文、数字和常见符号，最多 64 字符。详见对应发布说明。
 
-两种界面保留相同的核心监测与工具功能。WinUI 框架的内存成本更高，实际占用随设备、页面及运行时长变化。实时曲线只在内存保留最近 30 分钟，退出后释放，不保存读数历史。
+![Pulse v0.8.13 经典界面实际窗口](screenshots/overview.png)
+![Pulse v0.8.13 WinUI 实际窗口](screenshots/winui-v0.8.13.png)
+![Pulse v0.8.13 自定义卡片](screenshots/customize.png)
+![Pulse v0.8.13 偏好设置](screenshots/settings.png)
 
-## 下载与安装
+## 使用说明
 
-- [v0.8.9 中文安装包](https://github.com/Qianfna/Pulse/releases/download/v0.8.9/Pulse-v0.8.9-Setup-x64.exe)
-- [v0.8.9 免安装 ZIP](https://github.com/Qianfna/Pulse/releases/download/v0.8.9/Pulse-v0.8.9-Windows-x64.zip)
-- [SHA-256 校验文件](https://github.com/Qianfna/Pulse/releases/download/v0.8.9/SHA256SUMS.txt)
-- [完整更新说明](https://github.com/Qianfna/Pulse/releases/tag/v0.8.9)
+系统目标为 Windows 10 / 11 x64。安装包内置微软官方 Windows App Runtime 1.8 x64，缺失时按系统授权安装；ZIP 不包含该运行时，WinUI 需要另装，经典界面无需它。0.8.13 候选版使用独立安装目录，不替换正式版。
 
-支持 Windows 10 / 11 x64。安装包内置微软官方 **Windows App Runtime 1.8 x64**，仅在缺失时离线安装。ZIP 不包含此运行时，使用 WinUI 前请按 [Microsoft 官方说明](https://learn.microsoft.com/windows/apps/windows-app-sdk/downloads) 安装；经典界面无需它。
+CPU 温度等读数取决于设备、驱动和权限，必要时通过 Windows UAC 以管理员权限启动。实时曲线仅保留最近 30 分钟的内存数据。请备份配置、从托盘正常退出需要关闭的旧实例，再安装或完整解压到新目录。
 
-ZIP 完整解压后运行根目录 `Pulse.exe`，保留 `WinUI`、`sensors` 及依赖文件。切换界面后正常重启程序；不要只复制单个 EXE。
+0.8.13 完整设备兼容性、所有 DPI 的真实交互、完整安装/卸载与长时间稳定性验收尚未完成，因此标记为预发布。截图是实际运行窗口，数值不构成性能提升承诺。
 
-升级前请从托盘菜单正常退出旧版并备份原目录、设置及布局。安装包支持选择目录和快捷方式，卸载默认保留偏好与卡片布局。启动授权由 Windows UAC 确认；管理员权限不保证所有设备都能读取温度，缺失指标按实际状态显示。
-
-## 本次更新
-
-修复设置页拖动滚动条时文字跟随延迟、控件上滚轮偶尔不响应，以及侧栏收放时文字串位和重叠。设置改为三个标签，保留任务栏排序、独立温度配色、HEX 和浮动选色板；改进 Windows 10 任务栏与 WinUI 显示兼容。
-
-## 界面
-
-以下为 v0.8.9 实际程序在隔离 QA 中的窗口截图，显示本机采集读数；材质随系统能力和设置变化。
-
-![Pulse v0.8.9 WinUI 总览](screenshots/winui-v0.8.9.png)
-
-![Pulse v0.8.9 经典界面](screenshots/overview.png)
-
-![Pulse v0.8.9 偏好设置](screenshots/settings.png)
-
-[官网](https://pulsemon.pages.dev/) · [作品介绍](https://qianfan.pro/projects/pulse/) · [历次发布](https://github.com/Qianfna/Pulse/releases)
-
-内存清理原理参考 [Mem Reduct](https://github.com/henrypp/memreduct/)，感谢 Henry++（henrypp）。
+本仓库用于公开发行包、使用说明和截图，不包含产品源码。使用与再分发须遵守 [LICENSE](LICENSE) 及包内第三方许可。
