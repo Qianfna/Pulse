@@ -24,12 +24,17 @@
 
 ![任务栏横条样式](screenshots/taskbar-real-bar.png)
 
-### 主窗口
+### 主窗口：两种界面
 
-![Pulse v0.8.13 经典界面实际窗口](screenshots/overview.png)
-![Pulse v0.8.13 WinUI 实际窗口](screenshots/winui-v0.8.13.png)
-![Pulse v0.8.13 自定义卡片](screenshots/customize.png)
-![Pulse v0.8.13 偏好设置](screenshots/settings.png)
+经典版与 WinUI 版均展示性能总览，便于对比两种界面的外观。
+
+#### 经典版 · 性能总览
+
+![Pulse v0.8.13 经典版性能总览](screenshots/overview.png)
+
+#### WinUI 版 · 性能总览
+
+![Pulse v0.8.13 WinUI 版性能总览](screenshots/winui-v0.8.13.png)
 
 ## 使用说明
 
